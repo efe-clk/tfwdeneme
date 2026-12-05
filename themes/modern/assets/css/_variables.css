@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light dark;
+  --font-body: "Inter", "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "Fira Code", "Source Code Pro", Menlo, monospace;
+  --measure: 46rem;
+  --wide: 72rem;
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  --bg: #ffffff;
+  --bg-soft: #f6f7fb;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #5b6478;
+  --border: #e3e6ee;
+  --accent: #4f46e5;
+  --accent-soft: #eef0ff;
+  --accent-text: #ffffff;
+  --code-bg: #1e2230;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.06);
+  --shadow-hover: 0 2px 4px rgb(15 23 42 / 0.06), 0 12px 32px rgb(79 70 229 / 0.14);
+  --header-bg: rgb(255 255 255 / 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0d14;
+    --bg-soft: #121522;
+    --surface: #141826;
+    --text: #e6e8f0;
+    --muted: #9aa3b8;
+    --border: #252a3b;
+    --accent: #8b8cff;
+    --accent-soft: #1c1f3a;
+    --accent-text: #0b0d14;
+    --code-bg: #161a26;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-hover: 0 12px 32px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(139 140 255 / 0.35);
+    --header-bg: rgb(11 13 20 / 0.75);
+  }
+}

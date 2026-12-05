@@ -1,13 +1,7 @@
-#import "@tfw/web:0.1.0": collection, site
-
-#metadata((title: "Ana sayfa"))<frontmatter>
+#metadata((
+  title: "Ana sayfa",
+  summary: "Typst ile yazılıp tfw ile web sitesine çevrilen bir deneme blogu.",
+))<frontmatter>
 #set text(lang: "tr")
 
-#site.title sitesine hoş geldiniz.
-
-= Son yazılar
-
-#let posts = collection("yazilar")
-#for post in posts.slice(0, calc.min(5, posts.len())) [
-  - #link(post.url, post.title)#if post.date != none [ — #post.date.display("[day].[month].[year]")]
-]
+Burada yazılar Typst ile yazılır: denklemler MathML olur, kodlar renklendirilir, her şey tek bir komutla statik bir siteye dönüşür.

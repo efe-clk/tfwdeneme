@@ -1,0 +1,327 @@
+/* What tfw writes for Typst content, inside `.prose`. */
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h2 {
+  margin: 2.75rem 0 1rem;
+  font-size: 1.6rem;
+}
+
+.prose h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.prose h2[id],
+.prose h3[id] {
+  position: relative;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.25rem;
+}
+
+.prose li {
+  margin: 0.3rem 0;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose strong {
+  font-weight: 650;
+}
+
+.heading-number {
+  color: var(--accent);
+  margin-right: 0.5em;
+}
+
+blockquote {
+  margin: 1.75rem 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--muted);
+}
+
+hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+figure {
+  margin: 2.25rem 0;
+}
+
+figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+figure img,
+picture img {
+  display: block;
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
+
+/* Tables. */
+table {
+  width: 100%;
+  margin: 1.75rem 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+thead th {
+  background: var(--bg-soft);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+thead th strong {
+  font-weight: 700;
+}
+
+tbody tr:hover {
+  background: var(--bg-soft);
+}
+
+/* Term lists. */
+dt {
+  font-weight: 650;
+}
+
+dd {
+  margin: 0.15rem 0 1rem 1.25rem;
+  color: var(--muted);
+}
+
+/* Disclosure boxes. */
+details {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+/* Footnotes. */
+.footnotes {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footnotes ol {
+  list-style: none;
+  padding-left: 0;
+}
+
+sup a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Table of contents: the theme's and Typst's `outline`. */
+nav.toc {
+  margin: 0 0 2.5rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+
+nav.toc > p:first-child,
+nav.toc > h2:first-child {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+nav.toc ol {
+  margin: 0;
+  padding-left: 1rem;
+  list-style: none;
+}
+
+nav.toc > ol {
+  padding-left: 0;
+}
+
+nav.toc li {
+  margin: 0.2rem 0;
+}
+
+nav.toc li::marker {
+  content: none;
+}
+
+nav.toc a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav.toc a:hover {
+  color: var(--accent);
+}
+
+nav.toc .prefix {
+  color: var(--accent);
+  margin-right: 0.35em;
+}
+
+.bibliography ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Math. */
+div.math {
+  position: relative;
+  margin: 1.75rem 0;
+  padding: 0.75rem 3rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+.equation-number {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.math svg {
+  vertical-align: middle;
+}
+
+.frame {
+  margin: 1.75rem 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* Typst's grid, columns and stack. */
+figure > .stack {
+  justify-content: center;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.grid[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid[data-columns="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid[data-columns="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid [data-colspan="2"] { grid-column: span 2; }
+.grid [data-colspan="3"] { grid-column: span 3; }
+.columns[data-count="2"] { columns: 2; column-gap: 2rem; }
+.columns[data-count="3"] { columns: 3; column-gap: 2rem; }
+.columns > :first-child { margin-top: 0; }
+
+.underline { text-decoration: underline; }
+.overline { text-decoration: overline; }
+.smallcaps { font-variant-caps: small-caps; }
+.smallcaps.all { font-variant-caps: all-small-caps; }
+
+/* Boxes pages make with `class()` of @tfw/web. */
+.note,
+.warning {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid;
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.note {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.warning {
+  background: color-mix(in srgb, #f59e0b 12%, var(--bg));
+  border-color: #d97706;
+}
+
+.note > :last-child,
+.warning > :last-child {
+  margin-bottom: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 0.55rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  .grid[data-columns] { grid-template-columns: 1fr; }
+  .grid [data-colspan] { grid-column: auto; }
+  .columns[data-count] { columns: 1; }
+
+  div.math {
+    padding-inline: 0;
+  }
+
+  .equation-number {
+    position: static;
+    display: block;
+    transform: none;
+    text-align: right;
+  }
+}

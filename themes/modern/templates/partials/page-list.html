@@ -1,0 +1,4 @@
+{#- Pages as cards: `items` must be set by the including template. -#}
+<ul class="cards">
+{% for item in items %}{% include "partials/card.html" %}
+{% endfor %}</ul>

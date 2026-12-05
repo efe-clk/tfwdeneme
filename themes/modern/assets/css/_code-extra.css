@@ -1,0 +1,51 @@
+/* Code blocks: dark in both colour schemes. */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-variant-ligatures: none;
+}
+
+:not(pre) > code {
+  padding: 0.15em 0.4em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 6px;
+}
+
+pre,
+pre.hl-code {
+  position: relative;
+  margin: 1.75rem 0;
+  padding: 2.6rem 1.4rem 1.25rem;
+  background: var(--code-bg);
+  color: #dcdfe4;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+/* Three dots, as on a terminal window. */
+pre::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  left: 1.4rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 16px 0 0 #febc2e, 32px 0 0 #28c840;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+/* OneHalfDark's comment colour is too faint on this background. */
+.hl-comment {
+  color: #8b93a5;
+  font-style: italic;
+}
