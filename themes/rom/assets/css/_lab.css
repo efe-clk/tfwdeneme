@@ -1,0 +1,178 @@
+/* The lab page (content/lab.typ): canvases, the chart and the terminal. */
+
+.lab {
+  margin: var(--space-6) 0 var(--space-10);
+  padding: var(--space-4);
+  background: var(--semantic-surface);
+  border: var(--border-width-default) solid var(--semantic-border);
+  border-radius: var(--radius-lg);
+  color: var(--semantic-text-muted);
+}
+
+.lab-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: var(--semantic-bg);
+}
+
+.fractal {
+  cursor: zoom-in;
+}
+
+.life {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.lab .lab-status {
+  margin: 0 0 0 auto;
+  color: var(--semantic-text-muted);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+/* Primes: bars that grow in, one after the other. */
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.primes-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.primes-bar rect {
+  fill: var(--semantic-accent);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow var(--motion-duration-slow) var(--motion-easing-enter) both;
+  transition: fill var(--motion-transition-hover);
+}
+
+.primes-bar:hover rect,
+.primes-bar:focus-visible rect {
+  fill: var(--semantic-accent-2);
+}
+
+.primes-bar:focus-visible {
+  outline: none;
+}
+
+.primes-chart text {
+  fill: var(--semantic-text-muted);
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.primes-chart .axis {
+  text-anchor: start;
+}
+
+.primes-chart .axis.end {
+  text-anchor: end;
+}
+
+.lab#asallar .lab-status {
+  margin: var(--space-3) 0 0;
+}
+
+/* The terminal: a window with a mono screen. */
+#terminal {
+  padding: 0;
+  overflow: hidden;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--semantic-bg-raised);
+  border-bottom: var(--border-width-default) solid var(--semantic-border);
+}
+
+.terminal-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--semantic-border-strong);
+}
+
+.terminal-bar span:first-child {
+  background: var(--semantic-accent-2);
+}
+
+.terminal-bar b {
+  margin-left: var(--space-2);
+  color: var(--semantic-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.terminal-screen {
+  height: 320px;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-4);
+  background: var(--semantic-bg);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-normal);
+  cursor: text;
+}
+
+.terminal .line {
+  margin: 0;
+  color: var(--semantic-text);
+  white-space: pre-wrap;
+}
+
+.terminal .line.output {
+  color: var(--semantic-text-muted);
+}
+
+.terminal .line.error {
+  color: var(--semantic-danger);
+}
+
+.terminal .prompt {
+  color: var(--semantic-link);
+}
+
+.terminal form {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.terminal input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--semantic-text);
+  font: inherit;
+  caret-color: var(--semantic-accent-2);
+}
+
+.terminal input:focus {
+  outline: none;
+}
+
+.terminal:focus-within {
+  box-shadow: var(--shadow-glow);
+}

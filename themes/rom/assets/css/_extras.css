@@ -1,0 +1,71 @@
+/* What the theme's script adds to every page: heading links, reading
+   progress, the button back to the top. */
+
+/* "#" after a heading: shown on hover or focus. */
+.prose h2,
+.prose h3 {
+  position: relative;
+}
+
+.anchor {
+  margin-left: var(--space-2);
+  padding: 0 var(--space-1);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--semantic-text-disabled);
+  font: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--motion-transition-hover), color var(--motion-transition-hover);
+}
+
+.prose h2:hover .anchor,
+.prose h3:hover .anchor,
+.anchor:focus-visible,
+.anchor[data-state] {
+  opacity: 1;
+}
+
+.anchor:hover {
+  color: var(--semantic-link);
+}
+
+.anchor[data-state="ok"] {
+  color: var(--semantic-success);
+}
+
+/* Reading progress: a purple line under the header. */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 100%;
+  height: 3px;
+  background: var(--semantic-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Back to the top. */
+.to-top {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 15;
+  background: var(--semantic-bg-raised);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity var(--motion-duration-base) var(--motion-easing-standard),
+    transform var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+.to-top[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}

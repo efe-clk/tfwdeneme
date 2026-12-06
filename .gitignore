@@ -2,3 +2,5 @@
 /dist/
 # tfw's cache.
 /.tfw/
+# npm packages: `tfw build` installs them from package-lock.json.
+/node_modules/

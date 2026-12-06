@@ -9,6 +9,7 @@ theme = "rom"
 main = [
   { title = "Yazılar", url = "/yazilar/" },
   { title = "Etiketler", url = "/tags/" },
+  { title = "Laboratuvar", url = "/lab/" },
   { title = "Hakkında", url = "/hakkinda/" },
 ]
 

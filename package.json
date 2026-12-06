@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0"
+  }
+}
