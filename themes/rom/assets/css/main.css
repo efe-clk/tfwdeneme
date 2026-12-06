@@ -1,0 +1,12 @@
+/* The "rom" theme: the personal design system (github.com/efe-clk/design-system).
+   _tokens.css is that repo's build/tokens.css, copied unchanged; every other
+   file uses its variables only, never raw colours or sizes. Dark only. */
+@import "_tokens.css";
+@import "_fonts.css";
+@import "_base.css";
+@import "_layout.css";
+@import "_components.css";
+@import "_home.css";
+@import "_content.css";
+@import "_code.css";
+@import "_motion.css";

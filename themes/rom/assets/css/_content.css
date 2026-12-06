@@ -1,0 +1,357 @@
+/* A post and what tfw writes for Typst content, inside `.prose`. */
+.article {
+  max-width: var(--size-content-max);
+  margin: 0 auto;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-4) 0 0;
+  color: var(--semantic-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.post-meta time {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--semantic-accent-2-text);
+  line-height: 2;
+}
+
+.article .page-head {
+  padding-bottom: var(--space-8);
+  border-bottom: var(--border-width-default) solid var(--semantic-border);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h2 {
+  margin: var(--space-12) 0 var(--space-4);
+  font-size: var(--font-size-2xl);
+}
+
+.prose h3 {
+  margin: var(--space-8) 0 var(--space-3);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-normal);
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 var(--space-5);
+}
+
+.prose li {
+  margin: var(--space-1) 0;
+}
+
+.prose li::marker {
+  color: var(--semantic-text-muted);
+}
+
+.prose strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Links: the underline draws in from the left. */
+.prose a,
+.translations a {
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1px;
+  transition: background-size var(--motion-transition-hover);
+}
+
+.prose a:hover,
+.translations a:hover {
+  background-size: 100% 1px;
+}
+
+.heading-number {
+  margin-right: var(--space-2);
+  color: var(--semantic-text-disabled);
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-regular);
+}
+
+blockquote {
+  margin: var(--space-6) 0;
+  padding: var(--space-3) var(--space-5);
+  border-left: 2px solid var(--semantic-accent);
+  color: var(--semantic-text-muted);
+}
+
+hr {
+  margin: var(--space-12) 0;
+  border: 0;
+  border-top: var(--border-width-default) solid var(--semantic-border);
+}
+
+figure {
+  margin: var(--space-8) 0;
+}
+
+figcaption {
+  margin-top: var(--space-3);
+  color: var(--semantic-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+figure img,
+picture img {
+  display: block;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+}
+
+/* Tables. */
+table {
+  width: 100%;
+  margin: var(--space-6) 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--semantic-surface);
+  border: var(--border-width-default) solid var(--semantic-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width-default) solid var(--semantic-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+thead th {
+  background: var(--semantic-bg-raised);
+  color: var(--semantic-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+tbody tr {
+  transition: background var(--motion-transition-hover);
+}
+
+tbody tr:hover {
+  background: var(--semantic-surface-hover);
+}
+
+/* Term lists. */
+dt {
+  font-weight: var(--font-weight-medium);
+}
+
+dd {
+  margin: var(--space-1) 0 var(--space-4) var(--space-5);
+  color: var(--semantic-text-muted);
+}
+
+/* Disclosure boxes. */
+details {
+  margin: var(--space-6) 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--semantic-surface);
+  border: var(--border-width-default) solid var(--semantic-border);
+  border-radius: var(--radius-lg);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: var(--font-weight-medium);
+}
+
+summary::marker {
+  color: var(--semantic-link);
+}
+
+details[open] summary {
+  margin-bottom: var(--space-2);
+}
+
+/* Footnotes. */
+.footnotes {
+  margin-top: var(--space-12);
+  padding-top: var(--space-5);
+  border-top: var(--border-width-default) solid var(--semantic-border);
+  color: var(--semantic-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.footnotes ol {
+  padding-left: 0;
+  list-style: none;
+}
+
+sup a {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+/* Table of contents: the theme's and Typst's `outline`. */
+nav.toc {
+  margin: 0 0 var(--space-8);
+  padding: var(--space-5) var(--space-6);
+  background: var(--semantic-surface);
+  border: var(--border-width-default) solid var(--semantic-border);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+}
+
+nav.toc > p:first-child,
+nav.toc > h2:first-child {
+  margin: 0 0 var(--space-2);
+  color: var(--semantic-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+}
+
+nav.toc ol {
+  margin: 0;
+  padding-left: var(--space-4);
+  list-style: none;
+}
+
+nav.toc > ol {
+  padding-left: 0;
+}
+
+nav.toc li {
+  margin: var(--space-1) 0;
+}
+
+nav.toc a {
+  color: var(--semantic-text);
+  background: none;
+  transition: color var(--motion-transition-hover);
+}
+
+nav.toc a:hover {
+  color: var(--semantic-link);
+}
+
+nav.toc .prefix {
+  margin-right: var(--space-2);
+  color: var(--semantic-text-disabled);
+  font-family: var(--font-family-mono);
+}
+
+.bibliography ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+/* Math. */
+math {
+  color: var(--semantic-text);
+}
+
+div.math {
+  position: relative;
+  margin: var(--space-6) 0;
+  padding: var(--space-3) var(--space-12);
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+.equation-number {
+  position: absolute;
+  right: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--semantic-text-disabled);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+.math svg {
+  vertical-align: middle;
+}
+
+.frame {
+  margin: var(--space-6) 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* Typst's grid, columns and stack. */
+figure > .stack {
+  justify-content: center;
+  align-items: center;
+}
+
+.prose .grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+}
+
+.grid[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid[data-columns="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid[data-columns="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid [data-colspan="2"] { grid-column: span 2; }
+.grid [data-colspan="3"] { grid-column: span 3; }
+.columns[data-count="2"] { columns: 2; column-gap: var(--space-8); }
+.columns[data-count="3"] { columns: 3; column-gap: var(--space-8); }
+.columns > :first-child { margin-top: 0; }
+
+.underline { text-decoration: underline; }
+.overline { text-decoration: overline; }
+.smallcaps { font-variant-caps: small-caps; }
+.smallcaps.all { font-variant-caps: all-small-caps; }
+
+/* Boxes pages make with `class()` of @tfw/web. */
+.note,
+.warning {
+  margin: var(--space-6) 0;
+  padding: var(--space-4) var(--space-5);
+  border: var(--border-width-default) solid;
+  border-radius: var(--radius-lg);
+}
+
+.note {
+  background: var(--semantic-accent-tint);
+  border-color: var(--semantic-accent);
+}
+
+.warning {
+  background: var(--semantic-accent-2-tint);
+  border-color: var(--semantic-accent-2);
+}
+
+.note > :last-child,
+.warning > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .grid[data-columns] { grid-template-columns: minmax(0, 1fr); }
+  .grid [data-colspan] { grid-column: auto; }
+  .columns[data-count] { columns: 1; }
+
+  div.math {
+    padding-inline: 0;
+  }
+
+  .equation-number {
+    position: static;
+    display: block;
+    transform: none;
+    text-align: right;
+  }
+}

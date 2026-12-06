@@ -3,7 +3,7 @@ title = "tfw deneme"
 author = "Efe"
 base_url = "https://tfwdeneme.romlab.dev"
 default_lang = "tr"
-theme = "modern"
+theme = "rom"
 
 [menu]
 main = [

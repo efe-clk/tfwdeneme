@@ -1,0 +1,10 @@
+{#- One post as a card: `item` must be set by the including loop; the title is
+    an h2, or an h3 when the includer sets `card_heading = "h3"`. -#}
+{% set hx = card_heading if card_heading is defined else "h2" %}<li class="card">
+{% if item.date %}<time datetime="{{ item.date }}">{{ item.date | date(t("date")) }}</time>
+{% endif %}<{{ hx }}><a href="{{ item.url }}">{{ item.title if item.title else item.url }}</a></{{ hx }}>
+{% if item.summary %}<p class="summary">{{ item.summary }}</p>
+{% endif %}{% if item.term_links is defined and item.term_links.tags is defined and item.term_links.tags %}<ul class="tags">
+{% for term in item.term_links.tags %}<li><a class="tag" href="{{ term.url }}">#{{ term.name }}</a></li>
+{% endfor %}</ul>
+{% endif %}</li>

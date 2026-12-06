@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="band">
+<div class="wrap">
+<header class="page-head">
+<h1>{{ page.title if page.title else collection.name }}</h1>
+{% if page.summary %}<p class="lead">{{ page.summary }}</p>
+{% endif %}</header>
+{% if paginator.number == 1 and page.content %}<div class="prose sub">{{ page.content }}</div>
+{% endif %}{% set items = paginator.pages %}{% include "partials/page-list.html" %}
+{% include "partials/pagination.html" %}
+{% include "partials/translations.html" %}</div>
+</section>
+{% endblock %}

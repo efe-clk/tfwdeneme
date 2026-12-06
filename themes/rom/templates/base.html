@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% if page.title and page.url != home %}{{ page.title }} · {% endif %}{% endblock %}{{ site.title }}</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="{{ asset('images/favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ asset('fonts/inter-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/main.css') }}">
+{{ script('js/main.ts') }}
+{% include "tfw/head.html" %}{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip-link" href="#main">{{ t("skip") }}</a>
+{% include "partials/header.html" %}
+<main id="main" data-pagefind-body>
+{% block main %}{% endblock %}
+</main>
+{% include "partials/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,21 @@
+<footer class="foot">
+<div class="wrap">
+<div>
+<a class="logo" href="{{ home }}"><b>tfw</b>{{ site.title }}</a>
+<p>{{ t("footer_text") }}</p>
+</div>
+{% if site.menus.main is defined %}<nav aria-labelledby="foot-site">
+<h2 id="foot-site">{{ t("site") }}</h2>
+<ul>
+{% for item in site.menus.main %}<li><a href="{{ url(item.url) }}">{{ item.title }}</a></li>
+{% endfor %}</ul>
+</nav>
+{% endif %}{% if feeds %}<nav aria-labelledby="foot-feeds">
+<h2 id="foot-feeds">{{ t("feeds") }}</h2>
+<ul>
+{% for feed in feeds %}<li><a href="{{ feed.url }}" type="{{ feed.type }}">{{ feed.format | upper }}</a></li>
+{% endfor %}</ul>
+</nav>
+{% endif %}<div class="legal"><span>© {{ site.author if site.author else site.title }} · {{ t("made_with") }}</span><span class="mono">design-system v0.1</span></div>
+</div>
+</footer>

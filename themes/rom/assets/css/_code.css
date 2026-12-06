@@ -1,0 +1,145 @@
+/* Code: JetBrains Mono on `bg-raised`; the highlighting uses the palette's
+   own colours (purple for keywords, orange for literals). */
+code {
+  font-family: var(--font-family-mono);
+  font-size: 0.875em;
+  font-variant-ligatures: none;
+}
+
+:not(pre) > code {
+  padding: 1px 6px;
+  background: var(--semantic-surface);
+  border: var(--border-width-default) solid var(--semantic-border);
+  border-radius: var(--radius-sm);
+}
+
+pre,
+pre.hl-code {
+  margin: var(--space-6) 0;
+  padding: var(--space-5) var(--space-6);
+  background: var(--semantic-bg-raised);
+  color: var(--semantic-text);
+  border: var(--border-width-default) solid var(--semantic-border);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-relaxed);
+  overflow-x: auto;
+}
+
+pre code {
+  padding: 0;
+  font-size: inherit;
+}
+
+.hl-comment,
+.hl-punctuation.hl-definition.hl-comment {
+  color: var(--color-gray-500);
+  font-style: italic;
+}
+
+.hl-keyword,
+.hl-storage,
+.hl-markup.hl-bold,
+.hl-markup.hl-italic,
+.hl-meta.hl-selector {
+  color: var(--color-purple-400);
+}
+
+.hl-string,
+.hl-markup.hl-raw,
+.hl-markup.hl-quote,
+.hl-meta.hl-link {
+  color: var(--color-orange-300);
+}
+
+.hl-constant,
+.hl-constant.hl-numeric,
+.hl-support.hl-constant {
+  color: var(--color-orange-500);
+}
+
+.hl-entity.hl-name.hl-function,
+.hl-support.hl-function,
+.hl-meta.hl-function-call {
+  color: var(--color-gray-100);
+  font-weight: var(--font-weight-medium);
+}
+
+.hl-entity.hl-name.hl-type,
+.hl-entity.hl-name.hl-class,
+.hl-support.hl-type,
+.hl-support.hl-class,
+.hl-entity.hl-name.hl-tag,
+.hl-markup.hl-heading,
+.hl-entity.hl-name.hl-section {
+  color: var(--color-purple-500);
+}
+
+.hl-variable,
+.hl-entity.hl-other.hl-attribute-name {
+  color: var(--color-gray-400);
+}
+
+.hl-markup.hl-inserted {
+  color: var(--semantic-success);
+}
+
+.hl-markup.hl-deleted,
+.hl-invalid {
+  color: var(--semantic-danger);
+}
+
+/* The copy button (js/_copy.ts): a small ghost button in the corner. */
+.code-block {
+  position: relative;
+  margin: var(--space-6) 0;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.code-block .copy {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  height: var(--size-control-sm);
+  padding: 0 var(--space-3);
+  background: var(--semantic-surface);
+  color: var(--semantic-text-muted);
+  border: var(--border-width-default) solid var(--semantic-border);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--motion-transition-hover), color var(--motion-transition-hover),
+    background var(--motion-transition-hover);
+}
+
+.code-block:hover .copy,
+.code-block .copy:focus-visible,
+.code-block .copy[data-state] {
+  opacity: 1;
+}
+
+.code-block .copy:hover {
+  background: var(--semantic-surface-hover);
+  color: var(--semantic-text);
+}
+
+.code-block .copy[data-state="ok"] {
+  color: var(--semantic-success);
+}
+
+.code-block .copy[data-state="error"] {
+  color: var(--semantic-danger);
+}
+
+/* No hover on touch screens: the button always shows. */
+@media (hover: none) {
+  .code-block .copy {
+    opacity: 1;
+  }
+}

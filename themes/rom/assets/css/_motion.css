@@ -1,0 +1,45 @@
+/* Motion (DESIGN.md §5): the page comes in fading and rising 16px; list
+   items follow one by one, 40ms apart, at most eight. Only transform and
+   opacity move. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+main > * {
+  animation: rise var(--motion-duration-page) var(--motion-easing-enter) both;
+}
+
+.cards > li,
+.terms > li {
+  animation: rise var(--motion-duration-base) var(--motion-easing-enter) both;
+  animation-delay: 320ms;
+}
+
+.cards > li:nth-child(1), .terms > li:nth-child(1) { animation-delay: 40ms; }
+.cards > li:nth-child(2), .terms > li:nth-child(2) { animation-delay: 80ms; }
+.cards > li:nth-child(3), .terms > li:nth-child(3) { animation-delay: 120ms; }
+.cards > li:nth-child(4), .terms > li:nth-child(4) { animation-delay: 160ms; }
+.cards > li:nth-child(5), .terms > li:nth-child(5) { animation-delay: 200ms; }
+.cards > li:nth-child(6), .terms > li:nth-child(6) { animation-delay: 240ms; }
+.cards > li:nth-child(7), .terms > li:nth-child(7) { animation-delay: 280ms; }
+
+/* Fewer moves: only a short fade stays. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: opacity var(--motion-duration-fast) linear !important;
+  }
+
+  .board .trace {
+    stroke-dashoffset: 0;
+  }
+}

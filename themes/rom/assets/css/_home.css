@@ -1,0 +1,187 @@
+/* Home: the hero and its board picture (templates/partials/board.html). */
+.hero {
+  padding: var(--space-16) 0;
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.hero h1 {
+  margin: var(--space-4) 0;
+  font-size: clamp(var(--font-size-4xl), 5.5vw, 56px);
+  line-height: 1.05;
+}
+
+.hero .lead {
+  max-width: 520px;
+}
+
+.hero .prose {
+  max-width: 520px;
+  margin-top: var(--space-4);
+  color: var(--semantic-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.board {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+}
+
+.board svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The board's parts. */
+.board .pcb {
+  fill: var(--color-gray-900);
+  stroke: var(--color-gray-800);
+  stroke-width: 2;
+}
+
+.board .hole,
+.board .pad {
+  fill: var(--color-gray-700);
+}
+
+.board .panel,
+.board .chip {
+  fill: var(--color-black);
+  stroke: var(--color-gray-700);
+  stroke-width: 2;
+}
+
+.board .bar {
+  fill: var(--color-gray-850);
+}
+
+.board .line {
+  fill: var(--color-gray-800);
+}
+
+.board .line.strong {
+  fill: var(--color-gray-100);
+}
+
+.board .line.accent {
+  fill: var(--color-purple-600);
+}
+
+.board text {
+  font-family: var(--font-family-mono);
+}
+
+.board .file {
+  fill: var(--color-gray-500);
+  font-size: 11px;
+}
+
+.board .src {
+  font-size: 12px;
+  fill: var(--color-gray-400);
+}
+
+.board .src .k {
+  fill: var(--color-purple-400);
+}
+
+.board .src .m {
+  fill: var(--color-orange-300);
+}
+
+.board .chip-name {
+  fill: var(--color-gray-100);
+  font-size: 18px;
+  font-weight: var(--font-weight-medium);
+}
+
+.board .math {
+  fill: var(--color-orange-300);
+  font-size: 14px;
+}
+
+.board .label {
+  fill: var(--color-gray-500);
+  font-size: 10px;
+}
+
+.board .trace {
+  fill: none;
+  stroke: var(--color-purple-600);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: draw 1.6s var(--motion-easing-enter) forwards;
+}
+
+.board .trace.o {
+  stroke: var(--color-orange-500);
+}
+
+.board .t2 { animation-delay: 0.15s; }
+.board .t3 { animation-delay: 0.3s; }
+.board .t4 { animation-delay: 0.45s; }
+.board .t5 { animation-delay: 0.6s; }
+
+.board .led {
+  animation: blink 2.4s ease-in-out infinite;
+}
+
+.board .led.l2 {
+  animation-delay: 0.8s;
+}
+
+.board .led-p {
+  fill: var(--color-purple-400);
+}
+
+.board .led-p-glow {
+  fill: var(--color-purple-600);
+  opacity: 0.25;
+}
+
+.board .led-o {
+  fill: var(--color-orange-500);
+}
+
+.board .led-o-glow {
+  fill: var(--color-orange-500);
+  opacity: 0.25;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .board {
+    order: -1;
+    max-width: 520px;
+  }
+}

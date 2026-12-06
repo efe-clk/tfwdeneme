@@ -1,0 +1,11 @@
+<header class="nav">
+<div class="wrap">
+<a class="logo" href="{{ home }}"><b>tfw</b>{{ site.title }}</a>
+{% if site.menus.main is defined %}<nav aria-label="{{ t('menu') }}">
+<ul class="links">
+{% for item in site.menus.main %}<li><a href="{{ url(item.url) }}"{% if page.url is startingwith(url(item.url)) %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+{% endfor %}</ul>
+</nav>
+{% endif %}<div class="search">{% include "tfw/search.html" %}</div>
+</div>
+</header>

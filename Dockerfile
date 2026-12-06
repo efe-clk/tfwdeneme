@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Builds the site with the published tfw image and serves it with Caddy
 # (typst-for-web: docs/deploy.md).
-FROM ghcr.io/efe-clk/tfw:0.2 AS tfw
+FROM ghcr.io/efe-clk/tfw:0.3 AS tfw
 
 FROM tfw AS site
 ARG TFW_BASE_URL

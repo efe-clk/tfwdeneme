@@ -1,0 +1,334 @@
+/* The design system's components (DESIGN.md §4): button, card, badge, tag. */
+
+/* Buttons. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--component-button-height);
+  padding: 0 var(--component-button-padding-x);
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--component-button-radius);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--motion-transition-hover), border-color var(--motion-transition-hover),
+    color var(--motion-transition-hover), transform var(--motion-transition-hover);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+  transition-duration: var(--motion-duration-instant);
+}
+
+.btn-lg {
+  height: var(--size-control-lg);
+  padding: 0 var(--space-6);
+  font-size: var(--font-size-base);
+}
+
+.btn-sm {
+  height: var(--size-control-sm);
+  padding: 0 var(--space-3);
+}
+
+.btn-primary {
+  background: var(--component-button-primary-bg);
+  color: var(--component-button-primary-text);
+}
+
+.btn-primary:hover {
+  background: var(--component-button-primary-bg-hover);
+}
+
+.btn-primary:active {
+  background: var(--semantic-accent-active);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--component-button-secondary-text);
+  border-color: var(--component-button-secondary-border);
+}
+
+.btn-secondary:hover {
+  background: var(--semantic-surface-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--semantic-text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--semantic-surface-hover);
+  color: var(--semantic-text);
+}
+
+/* Badges: orange for attention, purple only for "active". */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--space-3);
+  border-radius: var(--component-badge-radius);
+  background: var(--component-badge-bg);
+  color: var(--component-badge-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-normal);
+  white-space: nowrap;
+}
+
+.badge.dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--semantic-accent-2);
+}
+
+/* Tags: small mono labels. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  background: var(--semantic-bg-raised);
+  border: var(--border-width-default) solid var(--semantic-border);
+  border-radius: var(--radius-sm);
+  color: var(--semantic-text-muted);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-normal);
+  transition: color var(--motion-transition-hover), border-color var(--motion-transition-hover);
+}
+
+a.tag:hover {
+  color: var(--semantic-link);
+  border-color: var(--semantic-accent);
+}
+
+/* Cards: a grid of clickable cards; the title's link covers the card. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--component-card-padding);
+  background: var(--component-card-bg);
+  border: var(--border-width-default) solid var(--component-card-border);
+  border-radius: var(--component-card-radius);
+  transition: background var(--motion-transition-hover), border-color var(--motion-transition-hover),
+    transform var(--motion-transition-hover);
+}
+
+.card:hover {
+  background: var(--semantic-surface-hover);
+  border-color: var(--semantic-border-strong);
+  transform: translateY(-2px);
+}
+
+.card:focus-within {
+  box-shadow: var(--shadow-glow);
+}
+
+.card h2,
+.card h3 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.card h2 a,
+.card h3 a {
+  color: var(--semantic-text);
+}
+
+.card h2 a:focus-visible,
+.card h3 a:focus-visible {
+  box-shadow: none;
+}
+
+.card h2 a::after,
+.card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card p {
+  margin: 0;
+  color: var(--semantic-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-normal);
+}
+
+.card .summary {
+  flex: 1;
+}
+
+.card time {
+  color: var(--semantic-accent-2-text);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+.card .tags {
+  margin-top: var(--space-2);
+}
+
+/* Tags stay clickable above the card's link. */
+.card .tags a {
+  position: relative;
+  z-index: 1;
+}
+
+/* Page headers of lists and posts. */
+.page-head {
+  max-width: var(--size-content-max);
+  margin-bottom: var(--space-8);
+}
+
+.page-head h1 {
+  margin: var(--space-4) 0 var(--space-3);
+  font-size: clamp(var(--font-size-4xl), 5vw, var(--font-size-5xl));
+}
+
+.lead {
+  margin: 0;
+  color: var(--semantic-text-muted);
+  font-size: var(--font-size-lg);
+  line-height: var(--font-line-height-normal);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+/* Taxonomy: the terms as a grid of small cards. */
+.terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terms a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--semantic-surface);
+  border: var(--border-width-default) solid var(--semantic-border);
+  border-radius: var(--radius-lg);
+  color: var(--semantic-text);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  transition: background var(--motion-transition-hover), border-color var(--motion-transition-hover),
+    transform var(--motion-transition-hover);
+}
+
+.terms a:hover {
+  background: var(--semantic-surface-hover);
+  border-color: var(--semantic-border-strong);
+  transform: translateY(-2px);
+}
+
+.terms .count {
+  color: var(--semantic-text-muted);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-xs);
+}
+
+/* Pagination. */
+.pagination ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination a {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--size-control);
+  height: var(--size-control);
+  padding: 0 var(--space-3);
+  border: var(--border-width-default) solid var(--semantic-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--semantic-text);
+  font-size: var(--font-size-sm);
+  transition: background var(--motion-transition-hover);
+}
+
+.pagination a:hover {
+  background: var(--semantic-surface-hover);
+}
+
+.pagination a[aria-current="page"] {
+  background: var(--semantic-accent-tint);
+  border-color: var(--semantic-accent);
+  color: var(--semantic-link);
+}
+
+.translations {
+  margin-top: var(--space-12);
+  color: var(--semantic-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* 404. */
+.not-found {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.not-found .code {
+  margin: 0;
+  color: var(--semantic-accent-2-text);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-5xl);
+  line-height: var(--font-line-height-tight);
+}
+
+.not-found h1 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--font-size-2xl);
+}
+
+.not-found p {
+  color: var(--semantic-text-muted);
+}

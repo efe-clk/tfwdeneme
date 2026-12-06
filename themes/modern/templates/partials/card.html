@@ -1,9 +1,0 @@
-{#- One post as a card: `item` must be set by the including loop. -#}
-<li class="card">
-{% if item.date %}<p class="card-meta"><time datetime="{{ item.date }}">{{ item.date | date(t("date")) }}</time></p>
-{% endif %}<h2><a href="{{ item.url }}">{{ item.title if item.title else item.url }}</a></h2>
-{% if item.summary %}<p class="card-summary">{{ item.summary }}</p>
-{% endif %}{% if item.term_links is defined and item.term_links.tags is defined and item.term_links.tags %}<ul class="tags">
-{% for term in item.term_links.tags %}<li><a href="{{ term.url }}">#{{ term.name }}</a></li>
-{% endfor %}</ul>
-{% endif %}</li>

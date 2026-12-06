@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block main %}
+{% if page.url == home %}<section class="hero">
+<div class="wrap">
+<div>
+<span class="badge dot">{{ t("hero_badge") }}</span>
+<h1>{{ site.title }}</h1>
+{% if page.summary %}<p class="lead">{{ page.summary }}</p>
+{% endif %}<div class="prose">{{ page.content }}</div>
+<div class="actions"><a class="btn btn-primary btn-lg" href="{{ url('/yazilar/') }}">{{ t("read_posts") }}</a><a class="btn btn-secondary btn-lg" href="{{ url('/tags/') }}">{{ t("browse_tags") }}</a></div>
+</div>
+{% include "partials/board.html" %}
+</div>
+</section>
+{% if collections.yazilar is defined and collections.yazilar %}<section class="band latest" data-pagefind-ignore>
+<div class="wrap">
+<div class="section-head">
+<div><h2>{{ t("latest") }}</h2><p class="sub">{{ t("latest_sub") }}</p></div>
+</div>
+{% set items = collections.yazilar[:6] %}{% set card_heading = "h3" %}{% include "partials/page-list.html" %}
+</div>
+</section>
+{% endif %}{% else %}<section class="band">
+<div class="wrap">
+<article class="article">
+<header class="page-head">
+{% set tags = page.term_links.tags if page.term_links is defined and page.term_links.tags is defined else [] %}{% if tags %}<ul class="tags">
+{% for term in tags %}<li><a class="tag" href="{{ term.url }}">#{{ term.name }}</a></li>
+{% endfor %}</ul>
+{% endif %}{% if page.title %}<h1>{{ page.title }}</h1>
+{% endif %}{% if page.summary %}<p class="lead">{{ page.summary }}</p>
+{% endif %}{% if page.date %}<p class="post-meta">{% if page.authors %}<span>{{ page.authors | join(", ") }}</span>{% endif %}<time datetime="{{ page.date }}">{{ page.date | date(t("date")) }}</time>{% if page.updated and page.updated != page.date %}<span>{{ t("updated") }} <time datetime="{{ page.updated }}">{{ page.updated | date(t("date")) }}</time></span>{% endif %}{% if page.pdf %}<a href="{{ page.pdf }}" type="application/pdf">PDF</a>{% endif %}</p>
+{% endif %}</header>
+{% if page.frontmatter.toc is defined and page.frontmatter.toc and page.toc %}<nav class="toc" aria-labelledby="toc-title" data-pagefind-ignore>
+<p id="toc-title">{{ t("contents") }}</p>
+<ol>
+{% for entry in page.toc %}<li><a href="#{{ entry.id }}">{{ entry.title }}</a></li>
+{% endfor %}</ol>
+</nav>
+{% endif %}<div class="prose">
+{{ page.content }}
+</div>
+{% include "partials/translations.html" %}</article>
+</div>
+</section>
+{% endif %}{% endblock %}

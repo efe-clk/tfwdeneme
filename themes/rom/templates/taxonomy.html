@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set name = t("tags") if taxonomy.name == "tags" else page.title %}
+{% block title %}{{ name }} · {% endblock %}
+{% block main %}
+<section class="band">
+<div class="wrap">
+<header class="page-head"><h1>{{ name }}</h1><p class="lead">{{ t("tags_sub") }}</p></header>
+<ul class="terms">
+{% for term in taxonomy.terms %}<li><a href="{{ term.url }}"><span>#{{ term.name }}</span><span class="count">{{ t("post_count", n=term.count) }}</span></a></li>
+{% endfor %}</ul>
+</div>
+</section>
+{% endblock %}
