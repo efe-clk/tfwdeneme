@@ -49,3 +49,32 @@ pre code {
   color: #8b93a5;
   font-style: italic;
 }
+
+/* The copy button (js/_copy.ts), in the bar with the three dots. */
+.code-block {
+  position: relative;
+  margin: 1.75rem 0;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.code-block .copy {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  font: inherit;
+  font-size: 0.78rem;
+  color: #c3c8d4;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.code-block .copy:hover {
+  color: #ffffff;
+  background: rgb(255 255 255 / 0.16);
+}

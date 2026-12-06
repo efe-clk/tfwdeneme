@@ -22,8 +22,10 @@
   --header-bg: rgb(255 255 255 / 0.8);
 }
 
+/* Dark colours: the system's choice, unless the visitor picked light with
+   the switch in the header (js/_theme.ts), or picked dark. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0b0d14;
     --bg-soft: #121522;
     --surface: #141826;
@@ -38,4 +40,25 @@
     --shadow-hover: 0 12px 32px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(139 140 255 / 0.35);
     --header-bg: rgb(11 13 20 / 0.75);
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0d14;
+  --bg-soft: #121522;
+  --surface: #141826;
+  --text: #e6e8f0;
+  --muted: #9aa3b8;
+  --border: #252a3b;
+  --accent: #8b8cff;
+  --accent-soft: #1c1f3a;
+  --accent-text: #0b0d14;
+  --code-bg: #161a26;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-hover: 0 12px 32px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(139 140 255 / 0.35);
+  --header-bg: rgb(11 13 20 / 0.75);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
