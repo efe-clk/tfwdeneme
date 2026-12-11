@@ -2,7 +2,7 @@
 // over with `data("asallar", …)`; this draws them as bars that grow in,
 // with the exact number on hover or focus. Without scripts, Typst's own
 // table stays.
-import { data } from "tfw";
+import { data } from "typeset";
 import { reducedMotion } from "../_motion";
 
 interface Primes {

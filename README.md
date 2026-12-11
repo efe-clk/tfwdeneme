@@ -1,9 +1,9 @@
-# tfw deneme
+# Typeset deneme
 
-[tfw](https://github.com/efe-clk/typst-for-web) ile yapılmış deneme sitesi: <https://tfwdeneme.romlab.dev>.
-tfw'yi gerçek bir sitede denemek için.
+[typeset](https://github.com/efe-clk/typeset) ile yapılmış deneme sitesi: <https://tfwdeneme.romlab.dev>.
+Typeset'i gerçek bir sitede denemek için.
 
-- Yerelde: `tfw dev`
+- Yerelde: `typeset dev`
 - Yayın: Coolify, depodaki `Dockerfile` ile her push'ta derler.
 
 ## Tema
@@ -16,8 +16,8 @@ tfw'yi gerçek bir sitede denemek için.
 
 ## TypeScript
 
-Betikler `tfw` tarafından Node.js'siz derlenir (tür denetimi, birleştirme, küçültme).
+Betikler `typeset` tarafından Node.js'siz derlenir (tür denetimi, birleştirme, küçültme).
 
 - Her sayfada (`themes/rom/assets/js/main.ts`): kod kopyalama düğmesi, başlıkların yanında bağlantı kopyalayan `#`, yazılarda okuma çubuğu, "Yukarı" düğmesi, tarihlerin üstünde "3 gün önce" gibi göreli zaman, `/` tuşuyla arama kutusu. Gizli: ↑ ↑ ↓ ↓ ← → ← → B A konfeti atar; konfeti kütüphanesi yalnızca o an indirilir.
 - Laboratuvar (`content/lab.typ`, betikler `themes/rom/assets/js/lab/`): Web Worker'da hesaplanan Mandelbrot fraktalı, Hayat Oyunu, Typst'in hesapladığı asal sayılardan grafik (`data()`), Preact ile yazılmış bir terminal (sayfa listesi Typst'in `pages()`'ından).
-- npm paketleri (`canvas-confetti`, `preact`) `package.json` ve `package-lock.json`'da; `tfw build` onları kilitten kurar. Yeni paket: `tfw add <paket>`.
+- npm paketleri (`canvas-confetti`, `preact`) `package.json` ve `package-lock.json`'da; `typeset build` onları kilitten kurar. Yeni paket: `typeset add <paket>`.

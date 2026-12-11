@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
-# Builds the site with the published tfw image and serves it with Caddy
-# (typst-for-web: docs/deploy.md).
-FROM ghcr.io/efe-clk/tfw:0.4 AS tfw
+# Builds the site with the published typeset image and serves it with Caddy
+# (Typeset: docs/deploy.md).
+FROM ghcr.io/efe-clk/typeset:0.6 AS typeset
 
-FROM tfw AS site
-ARG TFW_BASE_URL
+FROM typeset AS site
+ARG TYPESET_BASE_URL
 COPY . /site
-RUN tfw build --root /site --out /dist --env production \
+RUN typeset build --root /site --out /dist --env production \
     && if [ -f /dist/_redirects.caddy ]; then \
          mv /dist/_redirects.caddy /redirects.caddy; \
        else \
@@ -14,7 +14,7 @@ RUN tfw build --root /site --out /dist --env production \
        fi
 
 FROM caddy:2.10-alpine
-COPY --from=tfw /usr/share/tfw/Caddyfile /etc/caddy/Caddyfile
+COPY --from=typeset /usr/share/typeset/Caddyfile /etc/caddy/Caddyfile
 COPY --from=site /redirects.caddy /etc/caddy/redirects.caddy
 COPY --from=site /dist /srv
 EXPOSE 80

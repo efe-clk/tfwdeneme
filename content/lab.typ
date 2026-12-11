@@ -1,4 +1,4 @@
-#import "@tfw/web:0.1.0": script, data, pages
+#import "@typeset/web:0.1.0": script, data, pages
 
 #metadata((
   title: "Laboratuvar",
@@ -6,7 +6,7 @@
 ))<frontmatter>
 #set text(lang: "tr")
 
-Bu sayfadaki her şey `tfw`'nin derlediği TypeScript betikleri. Node.js yok: `tfw` betikleri kendisi denetler, birleştirir ve küçültür. Betikler yalnızca bu sayfaya eklenir; sitenin geri kalanı onları indirmez.
+Bu sayfadaki her şey `typeset`'in derlediği TypeScript betikleri. Node.js yok: `typeset` betikleri kendisi denetler, birleştirir ve küçültür. Betikler yalnızca bu sayfaya eklenir; sitenin geri kalanı onları indirmez.
 
 = Mandelbrot fraktalı
 
@@ -64,7 +64,7 @@ Conway'in kuralları, devre kartı renklerinde: yeni doğan hücre turuncu, yaş
   )
 ]
 
-= tfw terminali
+= typeset terminali
 
 Preact (npm'den bir paket) ile yazıldı. Listelediği sayfaları Typst `pages()` ile buluyor. `yardım` yazarak başlayın; yukarı ok önceki komutu getirir.
 

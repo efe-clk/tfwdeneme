@@ -20,7 +20,7 @@ Typst'te dipnot yazmak kolaydır.#footnote[Dipnotlar sayfanın sonunda toplanır
   caption: [Bir dikdörtgen, SVG olarak.],
 ) <sekil>
 
-@sekil bir çizimdir; tfw onu SVG'ye çevirir.
+@sekil bir çizimdir; typeset onu SVG'ye çevirir.
 
 = Listeler
 

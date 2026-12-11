@@ -1,6 +1,6 @@
 #metadata((
   title: "Ana sayfa",
-  summary: "Typst ile yazılıp tfw ile web sitesine çevrilen bir deneme blogu.",
+  summary: "Typst ile yazılıp typeset ile web sitesine çevrilen bir deneme blogu.",
 ))<frontmatter>
 #set text(lang: "tr")
 

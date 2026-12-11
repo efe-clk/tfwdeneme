@@ -103,7 +103,7 @@
 
 .board .chip-name {
   fill: var(--color-gray-100);
-  font-size: 18px;
+  font-size: 12px;
   font-weight: var(--font-weight-medium);
 }
 

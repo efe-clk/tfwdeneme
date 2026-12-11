@@ -1,4 +1,4 @@
-/* A post and what tfw writes for Typst content, inside `.prose`. */
+/* A post and what typeset writes for Typst content, inside `.prose`. */
 .article {
   max-width: var(--size-content-max);
   margin: 0 auto;
@@ -315,7 +315,7 @@ figure > .stack {
 .smallcaps { font-variant-caps: small-caps; }
 .smallcaps.all { font-variant-caps: all-small-caps; }
 
-/* Boxes pages make with `class()` of @tfw/web. */
+/* Boxes pages make with `class()` of @typeset/web. */
 .note,
 .warning {
   margin: var(--space-6) 0;

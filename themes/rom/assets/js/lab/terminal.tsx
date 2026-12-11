@@ -3,7 +3,7 @@
 // content/lab.typ reads them with `pages()`.
 import { render } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { data } from "tfw";
+import { data } from "typeset";
 import { celebrate } from "../_konami";
 
 interface Page {
@@ -16,7 +16,7 @@ interface Line {
   text: string;
 }
 
-const PROMPT = "ziyaretçi@tfw:~$";
+const PROMPT = "ziyaretçi@typeset:~$";
 
 const HELP = [
   "yardım        bu liste",
@@ -78,7 +78,7 @@ function run(input: string, pages: Page[]): Line[] | "clear" {
 
 function Terminal({ pages }: { pages: Page[] }) {
   const [lines, setLines] = useState<Line[]>([
-    { kind: "output", text: "tfw terminali. “yardım” yazın." },
+    { kind: "output", text: "typeset terminali. “yardım” yazın." },
   ]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -118,7 +118,7 @@ function Terminal({ pages }: { pages: Page[] }) {
     <div class="terminal" onClick={() => input.current?.focus()}>
       <div class="terminal-bar" aria-hidden="true">
         <span /><span /><span />
-        <b>tfw — terminal</b>
+        <b>typeset — terminal</b>
       </div>
       <div class="terminal-screen" ref={screen} role="log" aria-live="polite">
         {lines.map((line, i) => (

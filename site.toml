@@ -1,5 +1,5 @@
 schema_version = 1
-title = "tfw deneme"
+title = "Typeset deneme"
 author = "Efe"
 base_url = "https://tfwdeneme.romlab.dev"
 default_lang = "tr"
@@ -25,6 +25,6 @@ search = true
 [feeds]
 formats = ["atom", "rss"]
 
-# `tfw dev` ile çalışırken taslaklar ve ileri tarihli yazılar da görünür.
+# `typeset dev` ile çalışırken taslaklar ve ileri tarihli yazılar da görünür.
 [env.development]
 build = { drafts = true, future = true }

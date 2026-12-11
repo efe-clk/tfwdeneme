@@ -1,5 +1,5 @@
-# Built or installed by tfw; the image makes its own.
+# Built or installed by typeset; the image makes its own.
 /dist/
-/.tfw/
+/.typeset/
 /node_modules/
 .git/
